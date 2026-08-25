@@ -1,0 +1,25 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.6.5
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    environment:
+      - OFFLINE_MODE=true
+      - HF_HUB_OFFLINE=1
+      - RAG_EMBEDDING_MODEL_AUTO_UPDATE=false
+      - RAG_RERANKING_MODEL_AUTO_UPDATE=false
+      - WHISPER_MODEL_AUTO_UPDATE=false
+      - ENABLE_VERSION_UPDATE_CHECK=false
+    volumes:
+      - open-webui-data:/app/backend/data
+    networks:
+      - workbench-net
+
+networks:
+  workbench-net:
+    driver: bridge
+
+volumes:
+  open-webui-data:
